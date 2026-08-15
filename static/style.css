@@ -1,0 +1,218 @@
+/* CONFIGURAÇÕES GERAIS E RESET */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6;
+    color: #333333;
+    padding: 20px;
+}
+
+/* CONTAINER E TÍTULO */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+    text-align: center;
+    color: #2b4c7e;
+    margin-bottom: 20px;
+}
+
+/* FORMULÁRIO DE ADICIONAR PRODUTO */
+.form-adicionar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    background: #eef2f5;
+    padding: 15px;
+    border-radius: 6px;
+}
+
+.form-adicionar input {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.form-adicionar input:focus {
+    outline: none;
+    border-color: #2b4c7e;
+}
+
+/* BOTÕES */
+button {
+    padding: 10px 16px;
+    background: #2b4c7e;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s ease;
+}
+
+button:hover {
+    background: #1a2a3a;
+}
+
+/* Botão específico de Excluir dentro da tabela */
+.btn-deletar {
+    background: #e74c3c;
+    padding: 6px 12px;
+    font-size: 13px;
+}
+
+.btn-deletar:hover {
+    background: #c0392b;
+}
+
+.btn-editar {
+    background: #f39c12;
+    padding: 6px 12px;
+    font-size: 13px;
+    margin-right: 5px;
+}
+
+.btn-editar:hover {
+    background: #d68910;
+}
+
+/* Botão de Cancelar a edição */
+.btn-cancelar {
+    background: #95a5a6;
+}
+
+.btn-cancelar:hover {
+    background: #7f8c8d;
+}
+
+/* TABELA DE PRODUTOS */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+th {
+    background-color: #2b4c7e;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+tr:hover {
+    background-color: #f8f9fa;
+}
+
+
+/* CARDS DE RESUMO */
+.cards-container {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.card {
+    flex: 1;
+    min-width: 200px;
+    background: #eef2f5;
+    padding: 15px;
+    border-radius: 6px;
+    border-left: 5px solid #2b4c7e;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.card h3 {
+    font-size: 13px;
+    text-transform: uppercase;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.card p {
+    font-size: 22px;
+    font-weight: bold;
+    color: #2b4c7e;
+}
+
+/* Card de Alerta */
+.card.alerta {
+    border-left-color: #e74c3c;
+}
+
+.card.alerta p {
+    color: #e74c3c;
+}
+
+/* CABEÇALHO DA TABELA CLICÁVEL */
+.th-sortable {
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.2s;
+}
+
+.th-sortable:hover {
+    background-color: #1a2a3a;
+}
+
+/* BARRA DE PESQUISA */
+.busca-container {
+    margin-bottom: 20px;
+}
+
+.busca-container input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: #ffffff;
+    transition: all 0.3s ease;
+}
+
+.busca-container input:focus {
+    outline: none;
+    border-color: #2b4c7e;
+    box-shadow: 0 0 8px rgba(43, 76, 126, 0.2);
+}
+
+/* Efeito de clique no card de alerta */
+.card.alerta {
+    border-left-color: #e74c3c;
+    cursor: pointer; 
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card.alerta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(231, 76, 60, 0.2);
+}
+
+/* Animação para destacar a linha na tabela */
+@keyframes piscarVermelho {
+    0% { background-color: transparent; }
+    50% { background-color: #fadbd8; }
+    100% { background-color: transparent; }
+}
+
+.linha-destaque {
+    animation: piscarVermelho 1s ease-in-out 3;
+}

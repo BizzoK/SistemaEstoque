@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estoque - Eletrônicos</title>
+
+    <link rel="stylesheet" href="static\style.css">
+</head>
+<body>
+
+    <div class="container">
+        
+        <h1>Controle de Estoque</h1>
+
+        <div class="cards-container">
+            <div class="card">
+                <h3>Total Produtos Diferentes</h3>
+                <p id="cardTotalTipos">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Quantidade Total</h3>
+                <p id="cardTotalItens">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Valor Total Em Estoque (R$)</h3>
+                <p id="cardValorTotal">0.00</p>
+            </div>
+
+            <div class="card alerta" id="cardAlerta" onclick="filtrarEstoqueBaixo()" title="Clique para filtrar itens com estoque baixo">
+                <h3>Estoque Baixo (< 5)</h3>
+                <p id="cardEstoqueBaixo">0</p>
+            </div>
+        </div>
+        </form>
+
+        <form class="form-adicionar" id="formProduto">
+            
+            <input type="text" id="nome" placeholder="Nome do Produto" required>
+            <input type="number" id="qtd" placeholder="Quantidade" required>
+            <input type="number" id="preco" step="0.01" placeholder="Preço (R$)" required>
+            <button type="submit" id="btnSubmit">Adicionar Produto</button>
+            <button type="button" id="btnCancelar" class="btn-cancelar" style="display: none;" onclick="limparModoEdicao()">Cancelar</button>
+            
+        </form>
+
+        <div class="busca-container">
+            <input type="text" id="campoBusca" placeholder="Pesquisar produto por nome..." onkeyup="filtrarProdutos()">
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th class="th-sortable" onclick="ordenarTabela('qtd')">Quantidade</th>
+                    <th class="th-sortable" onclick="ordenarTabela('preco')">Preço (R$)</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="tabelaProdutos">
+            </tbody>
+        </table>
+
+    </div> <script src="static/main.js"></script>
+
+</body>
+</html>
